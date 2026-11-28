@@ -20,14 +20,14 @@ const product = {
 
 const deliveryFee = 140;
 
-// Add the seller's real WhatsApp and mobile wallet numbers before launch.
-const sellerWhatsApp = "";
+const sellerPhone = "01867555342";
+const sellerWhatsApp = `880${sellerPhone.slice(1)}`;
 const paymentNumbers = {
-  bKash: "",
-  Nagad: "",
+  bKash: sellerPhone,
+  Nagad: sellerPhone,
 };
 
-type IconName = "bag" | "arrow" | "play" | "truck" | "shield" | "headphones" | "close" | "check";
+type IconName = "bag" | "arrow" | "play" | "truck" | "shield" | "headphones" | "close" | "check" | "whatsapp" | "copy";
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, ReactNode> = {
@@ -39,6 +39,8 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     headphones: <><path d="M3 14v-3a9 9 0 0 1 18 0v3" /><path d="M5 14h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Zm14 0h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z" /></>,
     close: <><path d="m18 6-12 12M6 6l12 12" /></>,
     check: <path d="m5 12 4 4L19 6" />,
+    whatsapp: <><path d="M20.1 3.9A11.4 11.4 0 0 0 2.2 17.6L1 23l5.5-1.4A11.4 11.4 0 1 0 20.1 3.9Z" /><path d="M8.2 7.7c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.9 2c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1.1 1.5 1.9 2.5 2.5.3.2.5.2.7 0l.8-.9c.2-.2.4-.3.7-.1l1.9.9c.3.2.4.3.4.5a2.8 2.8 0 0 1-1 1.8c-.6.5-1.3.7-2 .5-1.2-.2-2.7-.8-4.3-2.3-1.3-1.2-2.2-2.8-2.5-4-.2-.9.1-1.7.6-2.3Z" /></>,
+    copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></>,
   };
 
   return (
@@ -70,10 +72,9 @@ export default function Home() {
     area: "",
   });
   const [transactionId, setTransactionId] = useState("");
+  const [paymentNumberStatus, setPaymentNumberStatus] = useState("");
 
-  const whatsAppUrl = sellerWhatsApp
-    ? `https://wa.me/${sellerWhatsApp}`
-    : undefined;
+  const whatsAppUrl = `https://wa.me/${sellerWhatsApp}`;
 
   function openCheckout() {
     setStep("details");
@@ -92,12 +93,21 @@ export default function Home() {
     }
   }
 
+  async function copyPaymentNumber() {
+    try {
+      await navigator.clipboard.writeText(paymentNumbers[paymentMethod]);
+      setPaymentNumberStatus(`${paymentMethod} number copied`);
+    } catch {
+      setPaymentNumberStatus("Copy unavailable. Please select and copy the number.");
+    }
+  }
+
   return (
     <main>
       <div className="announcement">
         <span>Simple, flat delivery charge: ৳140</span>
         <span className="announcement-separator">•</span>
-        <span>Delivery all across Bangladesh</span>
+        <span className="announcement-bangla" lang="bn">সারাদেশে ডেলিভারি</span>
       </div>
 
       <header className="site-header">
@@ -110,15 +120,16 @@ export default function Home() {
           <a href="#why-us">Why SecondBD</a>
         </nav>
         <a
-          className={`header-contact${whatsAppUrl ? "" : " is-unconfigured"}`}
+          className="header-contact"
           href={whatsAppUrl}
           target="_blank"
           rel="noreferrer"
-          aria-disabled={!whatsAppUrl}
-          title={!whatsAppUrl ? "Add the seller WhatsApp number before launch" : "Message us on WhatsApp"}
+          aria-label={`WhatsApp support at ${sellerPhone}`}
+          title="Message us on WhatsApp"
         >
-          <span className="whatsapp-dot">✳</span>
-          <span>Chat with us</span>
+          <Icon name="whatsapp" size={17} />
+          <span>WhatsApp support</span>
+          <span className="support-number">{sellerPhone}</span>
         </a>
       </header>
 
@@ -289,7 +300,10 @@ export default function Home() {
                         key={method}
                         type="button"
                         className={`payment-option ${method === paymentMethod ? "selected" : ""}`}
-                        onClick={() => setPaymentMethod(method)}
+                        onClick={() => {
+                          setPaymentMethod(method);
+                          setPaymentNumberStatus("");
+                        }}
                         aria-pressed={method === paymentMethod}
                       >
                         <span className={`wallet-dot ${method.toLowerCase()}`} />
@@ -300,11 +314,18 @@ export default function Home() {
                   </div>
                   <div className="payment-instructions">
                     <span className="instruction-number">01</span>
-                    <p>Send <b>৳{deliveryFee}</b> to our {paymentMethod} personal number:</p>
-                    <strong className="payment-number">
-                      {paymentNumbers[paymentMethod] || "Seller payment number not set"}
-                    </strong>
-                    {!paymentNumbers[paymentMethod] && <small>SecondBD needs to add its official wallet number before accepting payments.</small>}
+                    <div className="payment-copy">
+                      <p>Send <b>৳{deliveryFee}</b> using {paymentMethod} to this personal number:</p>
+                      <div className="payment-account-row">
+                        <strong className="payment-number">{paymentNumbers[paymentMethod]}</strong>
+                        <button className="copy-number-button" type="button" onClick={copyPaymentNumber}>
+                          <Icon name="copy" size={14} /> Copy
+                        </button>
+                      </div>
+                      <small>Enter the transaction ID below after sending your payment.</small>
+                      <span className="payment-bangla" lang="bn">পেমেন্টের পর ট্রানজ্যাকশন আইডি দিন।</span>
+                      <span className="copy-status" role="status" aria-live="polite">{paymentNumberStatus}</span>
+                    </div>
                   </div>
                   <label>
                     Transaction ID
