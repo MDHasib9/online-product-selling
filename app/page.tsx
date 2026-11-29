@@ -60,6 +60,10 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
+function Bn({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`bn-copy ${className}`} lang="bn">{children}</span>;
+}
+
 export default function Home() {
   const [activeImage, setActiveImage] = useState(0);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -96,18 +100,18 @@ export default function Home() {
   async function copyPaymentNumber() {
     try {
       await navigator.clipboard.writeText(paymentNumbers[paymentMethod]);
-      setPaymentNumberStatus(`${paymentMethod} number copied`);
+      setPaymentNumberStatus(`${paymentMethod} number copied · ${paymentMethod} নম্বর কপি হয়েছে`);
     } catch {
-      setPaymentNumberStatus("Copy unavailable. Please select and copy the number.");
+      setPaymentNumberStatus("Copy unavailable · কপি করা যাচ্ছে না, নম্বরটি হাতে কপি করুন।");
     }
   }
 
   return (
     <main>
       <div className="announcement">
-        <span>Simple, flat delivery charge: ৳140</span>
+        <span>Simple, flat delivery charge: ৳140 <Bn className="announcement-bn">ডেলিভারি চার্জ মাত্র ৳১৪০</Bn></span>
         <span className="announcement-separator">•</span>
-        <span className="announcement-bangla" lang="bn">সারাদেশে ডেলিভারি</span>
+        <Bn className="announcement-bangla">সারা বাংলাদেশে ডেলিভারি</Bn>
       </div>
 
       <header className="site-header">
@@ -116,8 +120,8 @@ export default function Home() {
           <span>Second<span className="brand-accent">BD</span></span>
         </a>
         <nav className="header-links" aria-label="Main navigation">
-          <a href="#product">The product</a>
-          <a href="#why-us">Why SecondBD</a>
+          <a href="#product"><span>The product</span><Bn>পণ্যটি</Bn></a>
+          <a href="#why-us"><span>Why SecondBD</span><Bn>SecondBD সম্পর্কে</Bn></a>
         </nav>
         <a
           className="header-contact"
@@ -129,6 +133,7 @@ export default function Home() {
         >
           <Icon name="whatsapp" size={17} />
           <span>WhatsApp support</span>
+          <Bn className="header-bn">হোয়াটসঅ্যাপে সহায়তা</Bn>
           <span className="support-number">{sellerPhone}</span>
         </a>
       </header>
@@ -137,11 +142,11 @@ export default function Home() {
         <div className="gallery">
           <div className="main-photo">
             <Image src={product.images[activeImage]} alt={`${product.name} portable speaker`} width={1200} height={1200} sizes="(max-width: 680px) 100vw, 56vw" loading="eager" unoptimized />
-            <span className="photo-tag">JUST LANDED</span>
+            <span className="photo-tag">JUST LANDED <Bn>নতুন পণ্য</Bn></span>
             <span className="photo-count">0{activeImage + 1} <span>/ 03</span></span>
             <div className="photo-caption">
               <span className="caption-line" />
-              <span>Sound that moves with you</span>
+              <span>Sound that moves with you <Bn>আপনার সঙ্গে চলুক গান</Bn></span>
             </div>
           </div>
           <div className="thumbnail-row" aria-label="Product photos">
@@ -158,61 +163,65 @@ export default function Home() {
             ))}
             <a className="video-thumb" href="#demo">
               <span className="video-thumb-icon"><Icon name="play" size={17} /></span>
-              <span>Watch demo</span>
+              <span>Watch demo <Bn>ভিডিও দেখুন</Bn></span>
             </a>
           </div>
         </div>
 
         <div className="product-copy">
-          <p className="eyebrow"><span className="eyebrow-line" />{product.category}</p>
+          <p className="eyebrow"><span className="eyebrow-line" /><span>{product.category}<Bn>প্রতিদিনের অডিও, নতুনভাবে</Bn></span></p>
           <h1>Small speaker.<br /><span>Big main-character</span><br />energy.</h1>
+          <Bn className="hero-bangla">ছোট্ট স্পিকারে বড়সড় সাউন্ড—গান থাকুক সবসময় আপনার সঙ্গে।</Bn>
           <p className="product-intro">{product.description}</p>
+          <Bn className="product-intro-bangla">ছোট্ট স্পিকারে বড়সড় শব্দ। সকাল থেকে রাত—আপনার পছন্দের গান থাকুক সঙ্গে।</Bn>
 
           <div className="rating-row">
             <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
-            <span className="rating-text">Loved by music people</span>
+            <span className="rating-text">Loved by music people <Bn>গানপ্রেমীদের পছন্দের</Bn></span>
             <span className="rating-divider" />
-            <span className="rating-stock"><span /> In stock</span>
+            <span className="rating-stock"><span /> In stock <Bn>স্টকে আছে</Bn></span>
           </div>
 
           <div className="price-row">
             <span className="price">৳{product.price.toLocaleString("en-BD")}</span>
             <span className="old-price">৳{product.oldPrice.toLocaleString("en-BD")}</span>
-            <span className="discount">25% OFF</span>
+            <span className="discount">25% OFF <Bn>২৫% ছাড়</Bn></span>
           </div>
-          <p className="price-note">Product price · ৳140 delivery charge</p>
+          <p className="price-note">Product price · ৳140 delivery charge <Bn>পণ্যের দাম · ডেলিভারি চার্জ ৳১৪০</Bn></p>
 
           <button className="primary-button" onClick={openCheckout}>
-            <span>Order yours</span>
+            <span className="button-label">Order yours <Bn>অর্ডার করুন</Bn></span>
             <span className="button-icon"><Icon name="arrow" size={19} /></span>
           </button>
-          <p className="button-note"><Icon name="shield" size={15} /> Secure checkout <span>·</span> ৳140 delivery charge</p>
+          <p className="button-note"><Icon name="shield" size={15} /><span>Secure checkout · ৳140 delivery charge <Bn>নিরাপদে অর্ডার করুন · ডেলিভারি চার্জ ৳১৪০</Bn></span></p>
 
           <div className="quick-benefits">
-            <div><span className="benefit-icon"><Icon name="truck" size={18} /></span><span>At your door in<br /><b>1–2 business days</b></span></div>
-            <div><span className="benefit-icon"><Icon name="headphones" size={18} /></span><span>Need a hand?<br /><b>We’re here to help</b></span></div>
+            <div><span className="benefit-icon"><Icon name="truck" size={18} /></span><span>At your door in<br /><b>1–2 business days</b><Bn>১–২ কার্যদিবসের মধ্যে পৌঁছে যাবে</Bn></span></div>
+            <div><span className="benefit-icon"><Icon name="headphones" size={18} /></span><span>Need a hand?<br /><b>We’re here to help</b><Bn>সহায়তা লাগলে যোগাযোগ করুন</Bn></span></div>
           </div>
         </div>
       </section>
 
       <section className="trust-strip" id="why-us">
         <div className="trust-inner page-width">
-          <span>MADE FOR YOUR EVERYDAY</span>
+          <span>MADE FOR YOUR EVERYDAY <Bn>প্রতিদিনের ব্যবহারের জন্য</Bn></span>
           <span className="trust-divider" />
-          <p><Icon name="truck" size={17} /> Nationwide delivery</p>
+          <p><Icon name="truck" size={17} /><span>Nationwide delivery<Bn>সারা দেশে ডেলিভারি</Bn></span></p>
           <span className="trust-divider" />
-          <p><Icon name="shield" size={17} /> Straight-up service</p>
+          <p><Icon name="shield" size={17} /><span>Straight-up service<Bn>বিশ্বস্ত সেবা</Bn></span></p>
           <span className="trust-divider" />
-          <p><Icon name="headphones" size={17} /> Real human support</p>
+          <p><Icon name="headphones" size={17} /><span>Real human support<Bn>সরাসরি সহায়তা</Bn></span></p>
         </div>
       </section>
 
       <section className="demo-section page-width" id="demo">
         <div className="demo-copy">
-          <p className="eyebrow"><span className="eyebrow-line" />A CLOSER LOOK</p>
+          <p className="eyebrow"><span className="eyebrow-line" /><span>A CLOSER LOOK<Bn>আরও কাছ থেকে দেখুন</Bn></span></p>
           <h2>Hear the little<br />thing <em>roar.</em></h2>
+          <Bn className="demo-title-bangla">ছোট্ট স্পিকার, দারুণ আওয়াজ।</Bn>
           <p>Take a closer look at your new everyday speaker. Compact enough to carry, loud enough to make it a moment.</p>
-          <button className="text-button" onClick={openCheckout}>Make it yours <Icon name="arrow" size={18} /></button>
+          <Bn className="demo-description-bangla">প্রতিদিনের সঙ্গী স্পিকারটি দেখুন—আকারে ছোট, শব্দে দারুণ।</Bn>
+          <button className="text-button" onClick={openCheckout}><span>Make it yours <Bn>আপনারটি অর্ডার করুন</Bn></span><Icon name="arrow" size={18} /></button>
         </div>
         <div className="demo-video">
           <video
@@ -224,14 +233,14 @@ export default function Home() {
             <source src="https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4" type="video/mp4" />
             Your browser does not support embedded videos.
           </video>
-          <span className="video-duration"><Icon name="play" size={12} /> PRODUCT PREVIEW</span>
+          <span className="video-duration"><Icon name="play" size={12} /><span>PRODUCT PREVIEW <Bn>পণ্যের ভিডিও</Bn></span></span>
         </div>
       </section>
 
       <section className="closing-banner">
         <div className="closing-inner page-width">
-          <div><p>GOOD SOUND. GOOD DAYS.</p><h2>Your next favourite thing is right here.</h2></div>
-          <button className="closing-button" onClick={openCheckout}>Get SoundPod <Icon name="arrow" size={18} /></button>
+          <div><p>GOOD SOUND. GOOD DAYS. <Bn>ভালো শব্দে সুন্দর দিন</Bn></p><h2>Your next favourite thing is right here.</h2><Bn className="closing-title-bangla">আপনার পরের প্রিয় জিনিসটি এখানেই।</Bn></div>
+          <button className="closing-button" onClick={openCheckout}><span>Get SoundPod <Bn>SoundPod অর্ডার করুন</Bn></span><Icon name="arrow" size={18} /></button>
         </div>
       </section>
 
@@ -240,7 +249,7 @@ export default function Home() {
           <span className="brand-mark">2</span>
           <span>Second<span className="brand-accent">BD</span></span>
         </a>
-        <span>Thoughtful finds, delivered in Bangladesh.</span>
+        <span>Thoughtful finds, delivered in Bangladesh. <Bn>পছন্দের পণ্য, পৌঁছে যাবে আপনার ঠিকানায়।</Bn></span>
         <span>© SecondBD</span>
       </footer>
 
@@ -255,46 +264,50 @@ export default function Home() {
             {step === "details" && (
               <>
                 <div className="checkout-progress"><span className="current" /><span /><span /></div>
-                <p className="eyebrow"><span className="eyebrow-line" />STEP 01 OF 03</p>
+                <p className="eyebrow"><span className="eyebrow-line" /><span>STEP 01 OF 03<Bn>ধাপ ১ / ৩</Bn></span></p>
                 <h2 id="checkout-title">Where should we<br />send the good stuff?</h2>
+                <Bn className="modal-title-bangla">আপনার অর্ডারটি কোথায় পাঠাব?</Bn>
                 <p className="modal-subtitle">Add your delivery details to continue.</p>
+                <Bn className="modal-subtitle-bangla">এগিয়ে যেতে ডেলিভারির তথ্য দিন।</Bn>
                 <form className="checkout-form" onSubmit={submitDetails}>
                   <label>
-                    Your name
-                    <input autoComplete="name" name="name" placeholder="e.g. Samira Rahman" required value={orderDetails.name} onChange={(event) => setOrderDetails({ ...orderDetails, name: event.target.value })} />
+                    <span className="field-labels"><span>Your name</span><Bn>আপনার নাম</Bn></span>
+                    <input autoComplete="name" name="name" placeholder="e.g. Samira Rahman · যেমন সামিরা রহমান" required value={orderDetails.name} onChange={(event) => setOrderDetails({ ...orderDetails, name: event.target.value })} />
                   </label>
                   <label>
-                    Phone number
-                    <input autoComplete="tel" inputMode="tel" name="phone" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" title="Enter a Bangladesh mobile number starting with 01" required value={orderDetails.phone} onChange={(event) => setOrderDetails({ ...orderDetails, phone: event.target.value })} />
+                    <span className="field-labels"><span>Phone number</span><Bn>মোবাইল নম্বর</Bn></span>
+                    <input autoComplete="tel" inputMode="tel" name="phone" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" title="Enter a Bangladesh mobile number starting with 01 / ০১ দিয়ে শুরু বাংলাদেশের মোবাইল নম্বর দিন" required value={orderDetails.phone} onChange={(event) => setOrderDetails({ ...orderDetails, phone: event.target.value })} />
                   </label>
                   <label>
-                    Full delivery address
-                    <textarea autoComplete="street-address" name="address" placeholder="House, road, area..." required value={orderDetails.address} onChange={(event) => setOrderDetails({ ...orderDetails, address: event.target.value })} />
+                    <span className="field-labels"><span>Full delivery address</span><Bn>সম্পূর্ণ ডেলিভারি ঠিকানা</Bn></span>
+                    <textarea autoComplete="street-address" name="address" placeholder="House, road, area · বাড়ি, রোড, এলাকা" required value={orderDetails.address} onChange={(event) => setOrderDetails({ ...orderDetails, address: event.target.value })} />
                   </label>
                   <label>
-                    City / district
-                    <input autoComplete="address-level2" name="area" placeholder="e.g. Dhaka" required value={orderDetails.area} onChange={(event) => setOrderDetails({ ...orderDetails, area: event.target.value })} />
+                    <span className="field-labels"><span>City / district</span><Bn>শহর / জেলা</Bn></span>
+                    <input autoComplete="address-level2" name="area" placeholder="e.g. Dhaka · যেমন ঢাকা" required value={orderDetails.area} onChange={(event) => setOrderDetails({ ...orderDetails, area: event.target.value })} />
                   </label>
                   <div className="order-total">
-                    <span>{product.name} <small>× 1 · pay on delivery</small></span><b>৳{product.price.toLocaleString("en-BD")}</b>
-                    <span>Delivery charge · pay now</span><b>৳{deliveryFee}</b>
-                    <span className="total-label">Due now</span><b className="total-amount">৳{deliveryFee}</b>
+                    <span>{product.name} <small>× 1 · pay on delivery <Bn>পণ্য হাতে পেয়ে দাম দিন</Bn></small></span><b>৳{product.price.toLocaleString("en-BD")}</b>
+                    <span>Delivery charge · pay now <Bn>ডেলিভারি চার্জ · এখনই দিন</Bn></span><b>৳{deliveryFee}</b>
+                    <span className="total-label">Due now <Bn>এখন দিতে হবে</Bn></span><b className="total-amount">৳{deliveryFee}</b>
                   </div>
                   <button className="primary-button modal-submit" type="submit">
-                    <span>Continue to payment</span><span className="button-icon"><Icon name="arrow" size={19} /></span>
+                    <span className="button-label">Continue to payment <Bn>পেমেন্টে এগিয়ে যান</Bn></span><span className="button-icon"><Icon name="arrow" size={19} /></span>
                   </button>
-                  <p className="form-footnote"><Icon name="shield" size={14} /> Your details are only for delivering this order.</p>
+                  <p className="form-footnote"><Icon name="shield" size={14} /><span>Your details are only for delivering this order.<Bn>আপনার তথ্য শুধু পণ্য পৌঁছে দিতে ব্যবহার হবে।</Bn></span></p>
                 </form>
               </>
             )}
             {step === "payment" && (
               <>
                 <div className="checkout-progress"><span className="complete"><Icon name="check" size={12} /></span><span className="current" /><span /></div>
-                <p className="eyebrow"><span className="eyebrow-line" />STEP 02 OF 03</p>
+                <p className="eyebrow"><span className="eyebrow-line" /><span>STEP 02 OF 03<Bn>ধাপ ২ / ৩</Bn></span></p>
                 <h2 id="checkout-title">Pay delivery.<br />We’ll take it from here.</h2>
+                <Bn className="modal-title-bangla">ডেলিভারি চার্জ দিয়ে অর্ডার নিশ্চিত করুন।</Bn>
                 <p className="modal-subtitle">Send the ৳{deliveryFee} delivery charge using your preferred wallet.</p>
+                <Bn className="modal-subtitle-bangla">আপনার পছন্দের মোবাইল ওয়ালেট দিয়ে ৳{deliveryFee} ডেলিভারি চার্জ পাঠান।</Bn>
                 <form className="checkout-form" onSubmit={submitPayment}>
-                  <div className="payment-options" role="group" aria-label="Choose mobile wallet">
+                  <div className="payment-options" role="group" aria-label="Choose mobile wallet / মোবাইল ওয়ালেট বেছে নিন">
                     {(["bKash", "Nagad"] as const).map((method) => (
                       <button
                         key={method}
@@ -319,41 +332,43 @@ export default function Home() {
                       <div className="payment-account-row">
                         <strong className="payment-number">{paymentNumbers[paymentMethod]}</strong>
                         <button className="copy-number-button" type="button" onClick={copyPaymentNumber}>
-                          <Icon name="copy" size={14} /> Copy
+                          <Icon name="copy" size={14} /><span>Copy<Bn>কপি</Bn></span>
                         </button>
                       </div>
                       <small>Enter the transaction ID below after sending your payment.</small>
-                      <span className="payment-bangla" lang="bn">পেমেন্টের পর ট্রানজ্যাকশন আইডি দিন।</span>
+                      <Bn className="payment-bangla">এই নম্বরে ১৪০ টাকা পাঠান। পেমেন্টের পর ট্রানজ্যাকশন আইডি দিন।</Bn>
                       <span className="copy-status" role="status" aria-live="polite">{paymentNumberStatus}</span>
                     </div>
                   </div>
                   <label>
-                    Transaction ID
-                    <input name="transaction-id" placeholder="Enter the ID after sending payment" required value={transactionId} onChange={(event) => setTransactionId(event.target.value)} />
+                    <span className="field-labels"><span>Transaction ID</span><Bn>ট্রানজ্যাকশন আইডি</Bn></span>
+                    <input name="transaction-id" placeholder="Enter the ID after payment · পেমেন্টের পর আইডি লিখুন" required value={transactionId} onChange={(event) => setTransactionId(event.target.value)} />
                   </label>
                   {!paymentNumbers[paymentMethod] && <p className="configuration-note">Checkout can’t be completed until the seller adds a verified {paymentMethod} number.</p>}
                   <button className="primary-button modal-submit" type="submit" disabled={!paymentNumbers[paymentMethod].trim() || !transactionId.trim()}>
-                    <span>I’ve paid — confirm order</span><span className="button-icon"><Icon name="arrow" size={19} /></span>
+                    <span className="button-label">I’ve paid — confirm order <Bn>পেমেন্ট করেছি — অর্ডার নিশ্চিত করুন</Bn></span><span className="button-icon"><Icon name="arrow" size={19} /></span>
                   </button>
-                  <button className="back-button" type="button" onClick={() => setStep("details")}>← Back to delivery details</button>
+                  <button className="back-button" type="button" onClick={() => setStep("details")}>← Back to delivery details <Bn>ডেলিভারি তথ্যে ফিরে যান</Bn></button>
                 </form>
               </>
             )}
             {step === "ready" && (
               <div className="confirmation">
                 <span className="confirmation-icon"><Icon name="check" size={27} /></span>
-                <p className="eyebrow"><span className="eyebrow-line" />STEP 03 OF 03</p>
+                <p className="eyebrow"><span className="eyebrow-line" /><span>STEP 03 OF 03<Bn>ধাপ ৩ / ৩</Bn></span></p>
                 <h2 id="checkout-title">Thanks, {orderDetails.name.split(" ")[0]}.</h2>
+                <Bn className="modal-title-bangla">ধন্যবাদ, {orderDetails.name.split(" ")[0]}।</Bn>
                 <p className="modal-subtitle">Your order request is ready. We’ll verify your payment and call you at {orderDetails.phone} to confirm delivery.</p>
-                <div className="eta-card"><Icon name="truck" size={20} /><span>Expected delivery<br /><b>Within 1–2 business days</b></span></div>
+                <Bn className="modal-subtitle-bangla">আপনার অর্ডারটি প্রস্তুত। পেমেন্ট যাচাই করে ডেলিভারি নিশ্চিত করতে আমরা {orderDetails.phone} নম্বরে ফোন করব।</Bn>
+                <div className="eta-card"><Icon name="truck" size={20} /><span>Expected delivery<br /><b>Within 1–2 business days</b><Bn>১–২ কার্যদিবসের মধ্যে</Bn></span></div>
                 {whatsAppUrl ? (
-                  <a className="primary-button modal-submit whatsApp-order" href={`${whatsAppUrl}?text=${encodeURIComponent(`Hi SecondBD, I've placed an order for ${product.name}.\nName: ${orderDetails.name}\nPhone: ${orderDetails.phone}\nAddress: ${orderDetails.address}, ${orderDetails.area}\nPayment method: ${paymentMethod}\nTransaction ID: ${transactionId}`)}`} target="_blank" rel="noreferrer">
-                    <span>Send order details on WhatsApp</span><span className="button-icon"><Icon name="arrow" size={19} /></span>
+                  <a className="primary-button modal-submit whatsApp-order" href={`${whatsAppUrl}?text=${encodeURIComponent(`Hi SecondBD, I've placed an order for ${product.name}.\nName / নাম: ${orderDetails.name}\nPhone / ফোন: ${orderDetails.phone}\nAddress / ঠিকানা: ${orderDetails.address}, ${orderDetails.area}\nPayment method / পেমেন্ট: ${paymentMethod}\nTransaction ID / ট্রানজ্যাকশন আইডি: ${transactionId}`)}`} target="_blank" rel="noreferrer">
+                    <span className="button-label">Send order details on WhatsApp <Bn>অর্ডারের তথ্য হোয়াটসঅ্যাপে পাঠান</Bn></span><span className="button-icon"><Icon name="arrow" size={19} /></span>
                   </a>
                 ) : (
                   <p className="configuration-note">To send this order to the seller, configure the WhatsApp number before launch.</p>
                 )}
-                <button className="back-button" type="button" onClick={() => setCheckoutOpen(false)}>Back to the store</button>
+                <button className="back-button" type="button" onClick={() => setCheckoutOpen(false)}>Back to the store <Bn>দোকানে ফিরে যান</Bn></button>
               </div>
             )}
           </section>

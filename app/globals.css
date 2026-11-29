@@ -74,6 +74,11 @@ a {
   color: #a7b49e;
 }
 
+.announcement-bangla {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
 .site-header {
   height: 79px;
   padding-inline: max(32px, calc((100% - 1160px) / 2));
@@ -997,6 +1002,12 @@ a {
   color: #78837a;
 }
 
+.payment-bangla {
+  color: #526a58;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .copy-status {
   color: #52745a;
   font-size: 9px;
@@ -1077,6 +1088,249 @@ a {
   margin: 12px auto 0;
 }
 
+.bn-copy {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.announcement-bn {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.header-links a {
+  display: grid;
+  gap: 3px;
+}
+
+.header-links .bn-copy,
+.header-bn {
+  color: #819082;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.photo-tag .bn-copy,
+.video-thumb .bn-copy,
+.eyebrow .bn-copy {
+  display: block;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.photo-caption .bn-copy {
+  display: block;
+  font-size: 10px;
+}
+
+.video-thumb > span:last-child {
+  line-height: 1.4;
+}
+
+.hero-bangla {
+  display: block;
+  margin: -7px 0 12px;
+  color: #657f68;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.product-intro-bangla,
+.demo-description-bangla {
+  display: block;
+  max-width: 420px;
+  margin-top: 6px;
+  color: #65756a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rating-text .bn-copy,
+.rating-stock .bn-copy {
+  display: block;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.discount {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.discount .bn-copy {
+  font-size: 8px;
+}
+
+.price-note .bn-copy,
+.button-label .bn-copy,
+.button-note .bn-copy,
+.quick-benefits .bn-copy,
+.trust-inner .bn-copy,
+.closing-inner .bn-copy,
+.site-footer .bn-copy,
+.modal-title-bangla,
+.modal-subtitle-bangla,
+.form-footnote .bn-copy,
+.order-total .bn-copy,
+.field-labels .bn-copy,
+.payment-bangla,
+.copy-number-button .bn-copy,
+.back-button .bn-copy,
+.eta-card .bn-copy {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.button-label {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.button-label .bn-copy {
+  color: rgb(255 255 255 / 79%);
+}
+
+.button-note > span .bn-copy {
+  color: #7e887f;
+  text-align: center;
+}
+
+.quick-benefits .bn-copy {
+  margin-top: 2px;
+  color: #65756a;
+}
+
+.trust-inner p > span {
+  display: block;
+}
+
+.trust-inner p .bn-copy {
+  margin-top: 2px;
+  font-size: 8px;
+}
+
+.demo-title-bangla,
+.closing-title-bangla {
+  display: block;
+  margin: 7px 0 12px;
+  color: #657e68;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.demo-description-bangla {
+  max-width: 330px;
+}
+
+.text-button > span .bn-copy {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.video-duration .bn-copy {
+  display: block;
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.closing-inner p .bn-copy {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 8px;
+}
+
+.closing-title-bangla {
+  margin: 7px 0 0;
+}
+
+.closing-button > span .bn-copy {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.site-footer > span .bn-copy {
+  margin-top: 3px;
+}
+
+.eyebrow > span:last-child {
+  display: block;
+}
+
+.modal-title-bangla {
+  margin: 0 0 9px;
+  color: #657e68;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.modal-subtitle-bangla {
+  margin-top: 4px;
+  color: #65756a;
+  font-size: 10px;
+}
+
+.field-labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-labels .bn-copy {
+  color: #78877b;
+}
+
+.order-total small .bn-copy {
+  margin-top: 2px;
+}
+
+.order-total .total-label .bn-copy {
+  color: #617264;
+}
+
+.form-footnote > span {
+  display: block;
+  text-align: center;
+}
+
+.payment-bangla {
+  color: #526a58;
+  font-size: 10px;
+}
+
+.copy-number-button > span {
+  display: grid;
+  gap: 1px;
+}
+
+.copy-number-button .bn-copy {
+  font-size: 8px;
+}
+
+.back-button .bn-copy {
+  margin-top: 2px;
+}
+
+.eta-card > span {
+  display: block;
+}
+
+.eta-card .bn-copy {
+  margin-top: 2px;
+}
+
 @media (max-width: 850px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(315px, 0.9fr);
@@ -1135,7 +1389,8 @@ a {
     padding: 8px 9px;
   }
 
-  .header-contact > span:nth-child(2) {
+  .header-contact > span:nth-child(2),
+  .header-contact > span:nth-child(3) {
     display: none;
   }
 
